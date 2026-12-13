@@ -72,7 +72,7 @@ h1 { margin: 0; font-size: 2em; line-height: 1.1; color: var(--brand-dark); }
   transition: transform 0.12s;
 }
 .theme:active { transform: translateY(0.15em); box-shadow: 0 0.12em 0 var(--edge); }
-.theme-pic { width: 100%; height: clamp(90px, 20vmin, 180px); display: flex; justify-content: center; align-items: center; }
+.theme-pic { width: 100%; height: clamp(90px, min(20vmin, 12vw), 180px); /* 12vw: the three fanned cards fit in a quarter of the width */ display: flex; justify-content: center; align-items: center; }
 .theme-pic img { height: 64%; aspect-ratio: 1; width: auto; object-fit: contain; padding: 5%; background: #fff; border-radius: 0.6em; box-shadow: 0 0.1em 0.4em rgb(0 0 0 / 0.16); border: 0.12em solid var(--edge); margin: 0 -7%; }
 .theme-pic img:nth-child(1) { transform: rotate(-10deg) translateY(4%); }
 .theme-pic img:nth-child(2) { height: 84%; z-index: 1; position: relative; }
@@ -99,6 +99,7 @@ h1 { margin: 0; font-size: 2em; line-height: 1.1; color: var(--brand-dark); }
 /* phones held upright: the four sets in two rows */
 @media (max-width: 640px) {
   .themes { grid-template-columns: repeat(2, 1fr); gap: calc(var(--unit) * 0.8); }
+  .theme-pic { height: clamp(90px, 20vmin, 180px); }
   .theme-pic { height: 92px; }
   h1 { font-size: 1.7em; }
   .seg-btn, .together { font-size: 0.95em; }
